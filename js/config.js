@@ -12,7 +12,7 @@ window.TL_CONFIG = {
     tagline: "handmade crochet, made with Love",
     email: "pbbeenutwistedloops@gmail.com",
     instagram: "https://www.instagram.com/twisted_l00ps/",
-    facebook:"https://www.facebook.com/share/1FRrHAEjR5/"
+    facebook: "https://www.facebook.com/share/1FRrHAEjR5/",
     whatsapp: "https://wa.me/918078043005", // e.g. "https://wa.me/919999999999"
   }
 };
