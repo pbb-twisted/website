@@ -1,6 +1,7 @@
 /* Twisted Loops — product catalog
    Edit prices, names, or add more items freely.
-   Photos: put the file in images/products/ and add  image: "images/products/name.jpg"
+   Photos: put the file in its collection folder (see images/README.md) and add
+   image: "images/bags/name.jpg"
    (a product without a photo shows the Twisted Loops mark instead).
    Prices are in INR (paise is handled at checkout). */
 
@@ -87,7 +88,7 @@ window.SHOP_TABS = [
   { id: "stationery",       label: "stationery items", note: "Bookmarks, pencil toppers and desk companions.",              match: ["stationery"] },
   { id: "baby",             label: "baby products",    note: "Soft, gentle pieces for the littlest ones.",                  match: ["baby"] },
   { id: "festive-decor",    label: "festive decor",    note: "Handmade touches for every celebration.",                     match: ["festive-decor"] },
-  { id: "home",             label: "home",             note: "Soft touches for the home: coasters, covers and more.",       match: ["home"] },
+  { id: "home",             label: "home decor",             note: "Soft touches for the home: coasters, covers and more.",       match: ["home"] },
   { id: "pouches",          label: "pouches",          note: "Small pouches for cards, coins and everyday bits.",           match: ["pouches"] }
 ];
 
