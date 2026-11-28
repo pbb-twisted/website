@@ -71,6 +71,20 @@ Work on a branch and open a pull request; the owner merges. Do not push to
 - Contact email: pbbeenutwistedloops@gmail.com. Instagram `@twisted_l00ps`,
   WhatsApp +91 80780 43005. Ships within India.
 
+## Brand
+
+- Name: **Twisted Loops** (plural) everywhere — matches the domain and the
+  Instagram handle `@twisted_l00ps`. Early posts and the order sticker say
+  "Twisted Loop"; new material should use the plural.
+- Look comes from the Instagram posts and order sticker: warm beige
+  background, cocoa brown, blush/terracotta hearts, sage leaves, a
+  heart-shaped yarn ball with a crochet hook as the logo mark.
+- Colour tokens live in `:root` in `css/style.css` (`--brand`, `--cream`,
+  `--surface`, `--terracotta`, `--rose`, `--sage`, ...). `--rose` and `--sage`
+  are decorative only; use `--muted-strong` (not `--muted`) for small text.
+- Logo files: `images/logo-mark.svg`, `images/favicon.svg`,
+  `images/og-image.jpg` (1200×630 link preview).
+
 ## Decisions so far
 
 - **Build it ourselves** (not Shopify).
