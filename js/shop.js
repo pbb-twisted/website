@@ -24,11 +24,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const ICONS = {
     all:        '<rect x="7" y="7" width="7.5" height="7.5" rx="1.5"/><rect x="17.5" y="7" width="7.5" height="7.5" rx="1.5"/><rect x="7" y="17.5" width="7.5" height="7.5" rx="1.5"/><rect x="17.5" y="17.5" width="7.5" height="7.5" rx="1.5"/>',
     bags:       '<path d="M7 12h18l-1.6 13H8.6z"/><path d="M11.5 12a4.5 4.5 0 0 1 9 0"/><path d="M10 16.5h12M9.6 20.5h12.8"/>',
-    dress:      '<path d="M12.5 5l1.5 4h4l1.5-4"/><path d="M14 9l-1.5 5h7L18 9"/><path d="M12.5 14L8 26.5h16L19.5 14"/>',
+    dresses:    '<path d="M12.5 5l1.5 4h4l1.5-4"/><path d="M14 9l-1.5 5h7L18 9"/><path d="M12.5 14L8 26.5h16L19.5 14"/>',
     keychains:  '<circle cx="11" cy="11" r="4.5"/><path d="M14.3 14.3l2.4 2.4"/><path d="M16 18.5l4-4 6 6-4 4z"/><circle cx="21.5" cy="20" r="1"/>',
     stationery: '<rect x="8" y="5.5" width="16" height="21" rx="1.5"/><path d="M12 5.5v21"/><path d="M17 5.5v8l2-1.5 2 1.5v-8"/>',
     home:       '<path d="M6 15L16 7l10 8"/><path d="M9 13v13h14V13"/><path d="M14 26v-6h4v6"/>',
-    pouches:    '<path d="M6.5 12h19v10a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4z"/><path d="M6.5 12l2-3.5h15l2 3.5"/><path d="M16 15v4"/><circle cx="16" cy="20.5" r="1.3"/>'
+    pouches:    '<path d="M6.5 12h19v10a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4z"/><path d="M6.5 12l2-3.5h15l2 3.5"/><path d="M16 15v4"/><circle cx="16" cy="20.5" r="1.3"/>',
+    "hair-accessories": '<path d="M13.5 16 6 10.5v11z"/><path d="M18.5 16 26 10.5v11z"/><circle cx="16" cy="16" r="2.5"/><path d="M14.8 18.3l-2.8 7M17.2 18.3l2.8 7"/>',
+    bouquets:   '<circle cx="11" cy="9.5" r="3"/><circle cx="21" cy="9.5" r="3"/><circle cx="16" cy="6.5" r="3"/><path d="M11 12.5l4 6M21 12.5l-4 6M16 9.5v9"/><path d="M9.5 17.5h13l-4.5 9h-4z"/>',
+    "greeting-cards": '<rect x="5.5" y="9" width="21" height="15" rx="1.5"/><path d="M5.5 10l10.5 8 10.5-8"/><path d="M16 23s-3-1.9-3-4.2a1.6 1.6 0 0 1 3-.9 1.6 1.6 0 0 1 3 .9c0 2.3-3 4.2-3 4.2z"/>',
+    baby:       '<path d="M11.5 6h9l5.5 4.5-3 3.5-2-1.6V26h-10V12.4L9 14l-3-3.5z"/><path d="M13.5 6a2.5 2.5 0 0 0 5 0"/><path d="M14 21.5h4"/>',
+    "festive-decor": '<path d="M5 18.5h22"/><path d="M6.5 18.5c.5 4.5 4.5 7 9.5 7s9-2.5 9.5-7"/><path d="M16 15.5c-2.6-2.4-2.2-5.6 0-9.5 2.2 3.9 2.6 7.1 0 9.5z"/>'
   };
   const iconFor = (id) => `<svg viewBox="0 0 32 32" aria-hidden="true">${ICONS[id] || ICONS.all}</svg>`;
 
@@ -125,9 +130,37 @@ document.addEventListener("DOMContentLoaded", () => {
     select(btns[next].dataset.tab, { focus: true });
   });
 
+  // Arrow buttons to scroll the strip (shown only when it overflows)
+  const nav = controls.parentElement;
+  const arrow = (dir) => {
+    const b = document.createElement("button");
+    b.className = `shop-scroll shop-scroll-${dir}`;
+    b.type = "button";
+    b.setAttribute("aria-label", dir === "prev" ? "scroll collections left" : "scroll collections right");
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${dir === "prev" ? "M14.5 6l-6 6 6 6" : "M9.5 6l6 6-6 6"}"/></svg>`;
+    b.addEventListener("click", () =>
+      controls.scrollBy({ left: (dir === "prev" ? -1 : 1) * controls.clientWidth * 0.7, behavior: "smooth" }));
+    nav.appendChild(b);
+    return b;
+  };
+  const prevBtn = arrow("prev");
+  const nextBtn = arrow("next");
+  const updateArrows = () => {
+    const max = controls.scrollWidth - controls.clientWidth;
+    nav.classList.toggle("can-prev", controls.scrollLeft > 4);
+    nav.classList.toggle("can-next", controls.scrollLeft < max - 4);
+    prevBtn.disabled = controls.scrollLeft <= 4;
+    nextBtn.disabled = controls.scrollLeft >= max - 4;
+  };
+  controls.addEventListener("scroll", updateArrows, { passive: true });
+  window.addEventListener("resize", updateArrows);
+  updateArrows();
+
   // Open a tab from the link, e.g. shop.html#keychains
+  const ALIASES = { dress: "dresses" };
   const fromHash = () => {
-    const id = decodeURIComponent(location.hash.slice(1));
+    let id = decodeURIComponent(location.hash.slice(1));
+    id = ALIASES[id] || id;
     return tabs.some((t) => t.id === id) ? id : "all";
   };
   window.addEventListener("hashchange", () => select(fromHash(), { updateHash: false }));

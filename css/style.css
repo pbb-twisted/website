@@ -542,7 +542,7 @@ p { margin: 0 0 1em; }
 .shop-controls::-webkit-scrollbar { display: none; }
 .shop-tab {
   flex: none;
-  width: 104px;
+  width: 112px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -578,6 +578,7 @@ p { margin: 0 0 1em; }
   font-family: var(--font-serif);
   font-size: 18px;
   line-height: 1.1;
+  text-align: center;
   text-transform: lowercase;
 }
 .shop-tab.active .shop-tab-label { font-style: italic; color: var(--brand-deep); }
@@ -589,17 +590,47 @@ p { margin: 0 0 1em; }
 }
 .shop-tab:focus-visible { outline: none; }
 .shop-tab:focus-visible .shop-tab-icon { outline: 2px solid var(--brand); outline-offset: 3px; }
-@media (min-width: 900px) { .shop-controls { justify-content: center; } }
-@media (max-width: 899px) {
-  .shop-nav::after {
-    content: "";
-    position: absolute;
-    top: 0; right: 0; bottom: 0;
-    width: 32px;
-    pointer-events: none;
-    background: linear-gradient(to left, var(--cream), rgba(236, 228, 219,0));
-  }
+/* Centre the row when it fits; scroll from the start when it doesn't */
+.shop-tab:first-child { margin-left: auto; }
+.shop-tab:last-child { margin-right: auto; }
+
+/* Edge fades appear only when there is more to scroll */
+.shop-nav::before, .shop-nav::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 72px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 1;
 }
+.shop-nav::before { left: 0;  background: linear-gradient(to right, var(--cream), rgba(236, 228, 219, 0)); }
+.shop-nav::after  { right: 0; background: linear-gradient(to left,  var(--cream), rgba(236, 228, 219, 0)); }
+.shop-nav.can-prev::before, .shop-nav.can-next::after { opacity: 1; }
+
+/* Arrow buttons: wide screens with a mouse only */
+.shop-scroll {
+  position: absolute;
+  top: 46px;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: none;
+  place-items: center;
+  background: var(--surface);
+  color: var(--brand);
+  box-shadow: var(--shadow-card);
+  transition: opacity 0.2s ease;
+}
+.shop-scroll svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.shop-scroll:hover { background: var(--brand); color: var(--cream); }
+.shop-scroll:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.shop-scroll:disabled { opacity: 0; pointer-events: none; }
+.shop-scroll-prev { left: max(6px, calc(var(--pad-x) - 46px)); }
+.shop-scroll-next { right: max(6px, calc(var(--pad-x) - 46px)); }
+@media (hover: hover) and (min-width: 760px) { .shop-scroll { display: grid; } }
 
 /* Sections with two-tone headings */
 .shelf {

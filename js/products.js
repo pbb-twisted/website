@@ -65,7 +65,7 @@ window.PRODUCTS = [
     id: "tl-scrunchie-trio",
     name: "Scrunchie Trio",
     price: 499,
-    category: "pouches",
+    category: "hair-accessories",
     image: "https://images.unsplash.com/photo-1611348586804-61bf6c080437?auto=format&fit=crop&w=1000&q=80",
     description: "Three crochet scrunchies in blush, olive, and cream. Gentle on hair."
   },
@@ -84,13 +84,18 @@ window.PRODUCTS = [
    A product whose category isn't listed here still appears under "all",
    and gets its own tab automatically. */
 window.SHOP_TABS = [
-  { id: "all",        label: "all",        note: "Every piece in the studio, hand-crocheted in small batches." },
-  { id: "bags",       label: "bags",       note: "Totes, shoulder bags and buckets, made to carry every day.", match: ["bags", "totes"] },
-  { id: "dress",      label: "dress",      note: "Crochet wear, stitched slowly to fit and to last.",          match: ["dress"] },
-  { id: "keychains",  label: "keychains",  note: "Little loops of joy for your keys, bags and gifting.",       match: ["keychains"] },
-  { id: "stationery", label: "stationery", note: "Bookmarks, pouches and desk companions for slow mornings.", match: ["stationery"] },
-  { id: "home",       label: "home",       note: "Soft touches for the home: coasters, covers and more.",      match: ["home"] },
-  { id: "pouches",    label: "pouches",    note: "Small pouches and accessories, perfect for everyday bits.",  match: ["pouches"] }
+  { id: "all",              label: "all",              note: "Every piece in the studio, hand-crocheted in small batches." },
+  { id: "bags",             label: "bags",             note: "Totes, shoulder bags and buckets, made to carry every day.",  match: ["bags", "totes"] },
+  { id: "dresses",          label: "dresses",          note: "Crochet wear, stitched slowly to fit and to last.",           match: ["dresses", "dress"] },
+  { id: "hair-accessories", label: "hair accessories", note: "Scrunchies, clips and bows to finish every look.",            match: ["hair-accessories"] },
+  { id: "bouquets",         label: "bouquets",         note: "Crochet flowers that never wilt, for gifts that stay.",       match: ["bouquets"] },
+  { id: "greeting-cards",   label: "greeting cards",   note: "Cards with a crochet touch, for words worth keeping.",        match: ["greeting-cards"] },
+  { id: "keychains",        label: "keychains",        note: "Little loops of joy for your keys, bags and gifting.",        match: ["keychains"] },
+  { id: "stationery",       label: "stationery items", note: "Bookmarks, pencil toppers and desk companions.",              match: ["stationery"] },
+  { id: "baby",             label: "baby products",    note: "Soft, gentle pieces for the littlest ones.",                  match: ["baby"] },
+  { id: "festive-decor",    label: "festive decor",    note: "Handmade touches for every celebration.",                     match: ["festive-decor"] },
+  { id: "home",             label: "home",             note: "Soft touches for the home: coasters, covers and more.",       match: ["home"] },
+  { id: "pouches",          label: "pouches",          note: "Small pouches for cards, coins and everyday bits.",           match: ["pouches"] }
 ];
 
 window.formatINR = function (amount) {
