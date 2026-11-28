@@ -95,7 +95,7 @@
       const line = p.price * it.qty;
       return `
         <div class="cart-item" data-id="${p.id}">
-          <div class="thumb" style="background-image:url('${p.image}')"></div>
+          <div class="thumb${p.image ? "" : " is-placeholder"}"${p.image ? ` style="background-image:url('${p.image}')"` : ""}></div>
           <div>
             <div class="name">${p.name}</div>
             <div class="meta">
