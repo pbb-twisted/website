@@ -136,11 +136,19 @@
     const key = (window.TL_CONFIG && window.TL_CONFIG.razorpayKeyId) || "";
 
     if (!key) {
-      alert(
-        "Payment isn't configured yet.\n\n" +
-        "Add your Razorpay Key ID in js/config.js (window.TL_CONFIG.razorpayKeyId).\n\n" +
-        "For now, your order would have been: " + window.formatINR(amountINR)
-      );
+      // No online payment set up yet: send the order to WhatsApp instead.
+      const brand = (window.TL_CONFIG && window.TL_CONFIG.brand) || {};
+      const wa = brand.whatsapp || "https://wa.me/918078043005";
+      const lines = state.items.map((i) => {
+        const p = findProduct(i.id);
+        return p ? `• ${i.qty} × ${p.name} — ${window.formatINR(p.price * i.qty)}` : "";
+      }).filter(Boolean);
+      const msg =
+        "Hi Twisted Loops! I'd like to order:\n" +
+        lines.join("\n") +
+        "\nTotal: " + window.formatINR(amountINR) +
+        "\n\nMy name & delivery pincode: ";
+      window.open(wa + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
       return;
     }
 
