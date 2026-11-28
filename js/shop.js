@@ -35,6 +35,9 @@ document.addEventListener("DOMContentLoaded", () => {
     baby:       '<path d="M11.5 6h9l5.5 4.5-3 3.5-2-1.6V26h-10V12.4L9 14l-3-3.5z"/><path d="M13.5 6a2.5 2.5 0 0 0 5 0"/><path d="M14 21.5h4"/>',
     "festive-decor": '<path d="M5 18.5h22"/><path d="M6.5 18.5c.5 4.5 4.5 7 9.5 7s9-2.5 9.5-7"/><path d="M16 15.5c-2.6-2.4-2.2-5.6 0-9.5 2.2 3.9 2.6 7.1 0 9.5z"/>'
   };
+  // Brand mark shown in place of a product photo
+  const MARK = `<svg viewBox="0 0 64 60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 50C18 41 7 33 7 21.5 7 14 12.5 9 19 9c5.5 0 9.5 3 13 7.5C35.5 12 39.5 9 45 9c6.5 0 12 5 12 12.5C57 33 46 41 32 50Z"/><path d="M12 28c10-7 26-11 42-10M14 38c12-9 26-13 40-12M18 13c4 13 13 25 26 33"/><path d="M46.5 4.5 25.5 50.5"/><path d="M46.5 4.5c1.6-1.4 4-.4 3.6 1.8-.2 1-1.1 1.6-2 1.5"/><path d="M3 55c6-3 11 1 17-1 4-1.3 7-3.4 9.5-5"/></svg>`;
+
   const iconFor = (id) => `<svg viewBox="0 0 32 32" aria-hidden="true">${ICONS[id] || ICONS.all}</svg>`;
 
   const itemsFor = (tab) =>
@@ -58,7 +61,9 @@ document.addEventListener("DOMContentLoaded", () => {
   function productCard(p) {
     return `
       <article class="product" data-id="${p.id}">
-        <div class="product-media" role="img" aria-label="${p.name}" style="background-image:url('${p.image}')"></div>
+        ${p.image
+          ? `<div class="product-media" role="img" aria-label="${p.name}" style="background-image:url('${p.image}')"></div>`
+          : `<div class="product-media is-placeholder" aria-hidden="true">${MARK}<span>photo coming soon</span></div>`}
         <div class="product-body">
           ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ""}
           <h3>${p.name}</h3>
