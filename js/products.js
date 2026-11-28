@@ -79,6 +79,20 @@ window.PRODUCTS = [
   }
 ];
 
+/* Shop tabs, in display order.
+   `match` lists the product categories each tab shows.
+   A product whose category isn't listed here still appears under "all",
+   and gets its own tab automatically. */
+window.SHOP_TABS = [
+  { id: "all",        label: "all",        note: "Every piece in the studio, hand-crocheted in small batches." },
+  { id: "bags",       label: "bags",       note: "Totes, shoulder bags and buckets, made to carry every day.", match: ["bags", "totes"] },
+  { id: "dress",      label: "dress",      note: "Crochet wear, stitched slowly to fit and to last.",          match: ["dress"] },
+  { id: "keychains",  label: "keychains",  note: "Little loops of joy for your keys, bags and gifting.",       match: ["keychains"] },
+  { id: "stationery", label: "stationery", note: "Bookmarks, pouches and desk companions for slow mornings.", match: ["stationery"] },
+  { id: "home",       label: "home",       note: "Soft touches for the home: coasters, covers and more.",      match: ["home"] },
+  { id: "pouches",    label: "pouches",    note: "Small pouches and accessories, perfect for everyday bits.",  match: ["pouches"] }
+];
+
 window.formatINR = function (amount) {
   return "₹" + Number(amount).toLocaleString("en-IN");
 };

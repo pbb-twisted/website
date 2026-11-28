@@ -34,15 +34,84 @@
     </nav>
   </header>
 
-  <section class="shop-hero">
-    <div class="eyebrow" style="color: rgba(243,235,220,0.7); margin-bottom: 20px;">the collection</div>
-    <h1>shop</h1>
-    <p>Hand-crocheted bags, pouches, and little luxuries for the home. Each piece is made to order in small batches — allow 5–7 days before dispatch.</p>
-  </section>
+  <main class="store">
+    <section class="store-head">
+      <h1 class="store-title">shop. <span>Handmade pieces, slow-stitched for you.</span></h1>
+      <a class="store-help" href="https://wa.me/918078043005?text=Hi%20Twisted%20Loops!%20I%27d%20love%20some%20help%20choosing%20a%20piece." target="_blank" rel="noopener">
+        <span class="store-help-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 8.5h7M8.5 11.5h4.5"/></svg>
+        </span>
+        <span><strong>Need help choosing?</strong> Chat with the maker <span aria-hidden="true">›</span></span>
+      </a>
+    </section>
 
-  <div class="shop-controls" role="tablist" aria-label="filter by category"></div>
+    <nav class="shop-nav" aria-label="shop collections">
+      <div class="shop-controls" role="tablist" aria-label="collections"></div>
+    </nav>
 
-  <section class="product-grid" aria-live="polite"></section>
+    <section class="shelf" aria-labelledby="collection-heading">
+      <h2 class="shelf-title" id="collection-heading" aria-live="polite">
+        <span class="collection-name">all pieces.</span>
+        <span class="collection-note"></span>
+      </h2>
+      <div class="product-grid"></div>
+    </section>
+
+    <section class="shelf" aria-labelledby="why-heading">
+      <h2 class="shelf-title" id="why-heading">why twisted loops. <span>Made slowly, made for you.</span></h2>
+      <div class="tile-row">
+        <article class="tile">
+          <svg class="tile-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l4.5 3"/></svg>
+          <h3>Made to order.</h3>
+          <p>Every piece is crocheted for you in small batches. Allow 5–7 days before dispatch.</p>
+        </article>
+        <article class="tile">
+          <svg class="tile-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 26c0-6 12-6 12-12a6 6 0 0 0-12 0"/><path d="M22 26c0-3-3-4.5-6-6"/><circle cx="16" cy="14" r="1.2"/></svg>
+          <h3>Hours in every stitch.</h3>
+          <p>A single piece takes between 6 and 40 hours to make, entirely by hand.</p>
+        </article>
+        <article class="tile">
+          <svg class="tile-icon" viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="12" r="4"/><circle cx="21" cy="12" r="4"/><circle cx="16" cy="20.5" r="4"/></svg>
+          <h3>Your colours, your way.</h3>
+          <p>Want a piece in your own shades? Commission one over WhatsApp.</p>
+        </article>
+        <article class="tile">
+          <svg class="tile-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 24c8 0 16-6 16-17-9 0-16 5-16 13z"/><path d="M8 24c3-5 7-9 11-12"/></svg>
+          <h3>Natural cotton.</h3>
+          <p>Stitched with naturally dyed cotton yarns, soft to hold and made to last.</p>
+        </article>
+        <article class="tile">
+          <svg class="tile-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11h15v11H4z"/><path d="M19 15h5l4 4v3h-9"/><circle cx="9" cy="23.5" r="2"/><circle cx="23" cy="23.5" r="2"/></svg>
+          <h3>Shipping across India.</h3>
+          <p>Packed with care and sent to your door, wherever you are in India.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="shelf" aria-labelledby="help-heading">
+      <h2 class="shelf-title" id="help-heading">questions? <span>We'd love to help.</span></h2>
+      <div class="tile-row tile-row-3">
+        <a class="tile tile-link" href="https://wa.me/918078043005" target="_blank" rel="noopener">
+          <span class="eyebrow">whatsapp</span>
+          <h3>Chat with the maker.</h3>
+          <p>Ask about sizes, colours or a custom piece, and order in a few messages.</p>
+          <span class="tile-more">Start a chat <span aria-hidden="true">›</span></span>
+        </a>
+        <a class="tile tile-link" href="mailto:pbbeenutwistedloops@gmail.com">
+          <span class="eyebrow">email</span>
+          <h3>Write to us.</h3>
+          <p>For gifting, bulk orders or anything else, drop us a note.</p>
+          <span class="tile-more">pbbeenutwistedloops@gmail.com</span>
+        </a>
+        <a class="tile tile-link" href="https://www.instagram.com/twisted_l00ps/" target="_blank" rel="noopener">
+          <span class="eyebrow">instagram</span>
+          <h3>See what's on the hook.</h3>
+          <p>New drops, fresh colours and works in progress.</p>
+          <span class="tile-more">@twisted_l00ps <span aria-hidden="true">›</span></span>
+        </a>
+      </div>
+    </section>
+  </main>
 
   <!-- FOOTER -->
   <footer class="site-footer">
