@@ -1,79 +1,17 @@
-/* Twisted Loops — product catalog
-   Edit prices, names, or add more items freely.
-   Photos: put the file in its collection folder (see images/README.md) and add
-   image: "images/bags/name.jpg"
-   (a product without a photo shows the Twisted Loops mark instead).
-   Prices are in INR (paise is handled at checkout). */
+/* Twisted Loops — catalogue settings and shared helpers
 
-window.PRODUCTS = [
-  {
-    id: "tl-tote-sage",
-    name: "Sage Everyday Tote",
-    price: 1899,
-    category: "totes",
-    badge: "bestseller",
-    description: "A roomy hand-crocheted tote in sage cotton yarn. Fits a laptop, a book, and your lunch."
-  },
-  {
-    id: "tl-bag-blush",
-    name: "Blush Shoulder Bag",
-    price: 1499,
-    category: "bags",
-    description: "Soft blush shoulder bag with a lined interior and magnetic clasp."
-  },
-  {
-    id: "tl-mini-mustard",
-    name: "Mustard Mini Pouch",
-    price: 899,
-    category: "pouches",
-    description: "A pocket-sized zip pouch in warm mustard — perfect for cards, kohl, and keys."
-  },
-  {
-    id: "tl-granny-rose",
-    name: "Granny-Square Rose Bag",
-    price: 2199,
-    category: "bags",
-    badge: "new",
-    description: "Classic granny-square patchwork in rose, ivory, and olive — fully lined."
-  },
-  {
-    id: "tl-market-cream",
-    name: "Cream Market Bag",
-    price: 1299,
-    category: "totes",
-    description: "Lightweight net-stitch market bag in natural cream cotton. Stretches to hold a week of groceries."
-  },
-  {
-    id: "tl-bucket-olive",
-    name: "Olive Bucket Bag",
-    price: 1999,
-    category: "bags",
-    description: "Deep olive bucket with drawstring top and a crochet shoulder strap."
-  },
-  {
-    id: "tl-coasters-set",
-    name: "Pastel Coaster Set (4)",
-    price: 599,
-    category: "home",
-    description: "A set of four hand-crocheted coasters in a soft pastel palette."
-  },
-  {
-    id: "tl-scrunchie-trio",
-    name: "Scrunchie Trio",
-    price: 499,
-    category: "hair-accessories",
-    description: "Three crochet scrunchies in blush, olive, and cream. Gentle on hair."
-  },
-  {
-    id: "tl-tote-terracotta",
-    name: "Terracotta Beach Tote",
-    price: 1699,
-    category: "totes",
-    description: "Oversized beach tote in sun-warmed terracotta with a long shoulder strap."
-  }
-];
+   Products are no longer typed in here. They live in the Firestore
+   `products` collection and are managed from admin.html; js/store.js loads
+   them into window.PRODUCTS and tells the page when they change.
+
+   This file keeps what is still edited by hand: the shop tabs, the price
+   formatter and the safety helpers every page uses when it shows product
+   data. Prices are whole rupees (INR). */
+
+window.PRODUCTS = [];
 
 /* Shop tabs, in display order.
+   `id` is also the category value the admin form saves for that tab.
    `match` lists the product categories each tab shows.
    A product whose category isn't listed here still appears under "all",
    and gets its own tab automatically. */
@@ -88,10 +26,63 @@ window.SHOP_TABS = [
   { id: "stationery",       label: "stationery items", note: "Bookmarks, pencil toppers and desk companions.",              match: ["stationery"] },
   { id: "baby",             label: "baby products",    note: "Soft, gentle pieces for the littlest ones.",                  match: ["baby"] },
   { id: "festive-decor",    label: "festive decor",    note: "Handmade touches for every celebration.",                     match: ["festive-decor"] },
-  { id: "home",             label: "home decor",             note: "Soft touches for the home: coasters, covers and more.",       match: ["home"] },
+  { id: "home",             label: "home decor",       note: "Soft touches for the home: coasters, covers and more.",       match: ["home"] },
   { id: "pouches",          label: "pouches",          note: "Small pouches for cards, coins and everyday bits.",           match: ["pouches"] }
 ];
 
 window.formatINR = function (amount) {
   return "₹" + Number(amount).toLocaleString("en-IN");
+};
+
+/* ---------- Safety helpers (XSS) ----------
+   Product text comes from the database, so it is always escaped before it
+   is put into HTML, and image addresses are only used if they are https
+   links to Firebase Storage or files inside this site's images/ folder. */
+window.TL = window.TL || {};
+
+window.TL.esc = function (value) {
+  return String(value == null ? "" : value)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+};
+
+window.TL.safeImageUrl = function (url) {
+  if (typeof url !== "string" || !url) return "";
+  if (/^images\/[a-z0-9\-_/]+\.(jpe?g|png|webp)$/i.test(url)) return url;
+  try {
+    const u = new URL(url);
+    const okHost = u.hostname === "firebasestorage.googleapis.com" || u.hostname.endsWith(".firebasestorage.app");
+    return u.protocol === "https:" && okHost ? u.href : "";
+  } catch (e) { return ""; }
+};
+
+/* Turn a Firestore document into the shape the pages use, dropping anything
+   malformed instead of showing it. */
+window.TL.normalizeProduct = function (id, d) {
+  if (!d || typeof d.name !== "string" || !d.name.trim()) return null;
+  const price = Number(d.price);
+  if (!Number.isFinite(price) || price < 0) return null;
+  const ts = d.createdAt && typeof d.createdAt.toMillis === "function" ? d.createdAt.toMillis() : 0;
+  return {
+    id: String(id),
+    name: d.name.trim().slice(0, 80),
+    price: Math.round(price),
+    category: typeof d.category === "string" && d.category ? d.category : "other",
+    description: typeof d.description === "string" ? d.description.slice(0, 600) : "",
+    inStock: d.inStock !== false,
+    image: window.TL.safeImageUrl(d.imageUrl),
+    imagePath: typeof d.imagePath === "string" ? d.imagePath : "",
+    createdAt: ts
+  };
+};
+
+/* Newest first; products without a date go last. */
+window.TL.sortProducts = function (list) {
+  return list.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0) || a.name.localeCompare(b.name));
+};
+
+/* Human label for a category value, from the tabs above. */
+window.TL.categoryLabel = function (category) {
+  const tab = window.SHOP_TABS.find((t) => t.id === category || (t.match || []).includes(category));
+  return tab ? tab.label : String(category || "").replace(/-/g, " ");
 };

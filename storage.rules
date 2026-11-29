@@ -1,0 +1,36 @@
+rules_version = '2';
+
+// Twisted Loops — Cloud Storage security rules
+// Paste into Firebase Console → Storage → Rules → Publish.
+// Replace REPLACE_WITH_ADMIN_UID with the same UID as in firestore.rules.
+//
+// Product photos are public to view, but only the admin can upload,
+// replace or delete them, and only JPG/PNG/WebP images under 2 MB
+// (admin.html compresses photos well below that before uploading).
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid in ['REPLACE_WITH_ADMIN_UID'];
+    }
+
+    match /products/{productId}/{fileName} {
+      allow read: if true;
+
+      allow create, update: if isAdmin()
+        && request.resource.size > 0
+        && request.resource.size < 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)')
+        && fileName.matches('[0-9]+[.](webp|jpg)');
+
+      allow delete: if isAdmin();
+    }
+
+    // Everything else is closed.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

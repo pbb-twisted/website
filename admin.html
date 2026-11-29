@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Studio admin — Twisted Loops</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#ece4db" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin">
+
+  <header class="admin-bar">
+    <a href="index.html" class="admin-brand">
+      <img src="images/logo-mark.svg" alt="" width="34" height="32" />
+      <span>twisted <em>loops</em> <small>studio</small></span>
+    </a>
+    <div class="admin-user" hidden>
+      <span class="admin-email"></span>
+      <button type="button" class="btn admin-logout">log out</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+
+    <!-- Shown while Firebase loads -->
+    <section class="admin-panel admin-loading" data-view="loading">
+      <p>opening the studio…</p>
+    </section>
+
+    <!-- Firebase not configured yet -->
+    <section class="admin-panel admin-card" data-view="setup" hidden>
+      <div class="eyebrow">setup needed</div>
+      <h1>Connect Firebase first.</h1>
+      <p>Fill in <code>js/firebase-config.js</code> with your Firebase project settings, then reload this page. The steps are in <code>FIREBASE_SETUP.md</code>.</p>
+    </section>
+
+    <!-- Sign in -->
+    <section class="admin-panel admin-card admin-login" data-view="login" hidden>
+      <div class="eyebrow">studio admin</div>
+      <h1>Sign in.</h1>
+      <form class="login-form" novalidate>
+        <label class="field">
+          <span>email</span>
+          <input type="email" name="email" autocomplete="username" required />
+        </label>
+        <label class="field">
+          <span>password</span>
+          <input type="password" name="password" autocomplete="current-password" required />
+        </label>
+        <p class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-solid">sign in</button>
+      </form>
+    </section>
+
+    <!-- Signed in, but not the admin -->
+    <section class="admin-panel admin-card" data-view="denied" hidden>
+      <div class="eyebrow">not allowed</div>
+      <h1>This account can't manage the shop.</h1>
+      <p>Signed in as <strong class="denied-email"></strong>. Log out and sign in with the studio admin account.</p>
+      <button type="button" class="btn admin-logout">log out</button>
+    </section>
+
+    <!-- Dashboard -->
+    <div class="admin-dashboard" data-view="dashboard" hidden>
+
+      <section class="admin-card admin-form-card" aria-labelledby="form-title">
+        <div class="eyebrow form-eyebrow">new piece</div>
+        <h1 id="form-title">Add a product.</h1>
+
+        <form class="product-form" novalidate>
+          <div class="field">
+            <span id="photo-label">photo</span>
+            <label class="photo-drop">
+              <input type="file" name="image" accept="image/jpeg,image/png,image/webp" aria-labelledby="photo-label" aria-describedby="photo-help" />
+              <img class="photo-preview" alt="" hidden />
+              <span class="photo-hint">tap to choose a photo<br><small>JPG, PNG or WebP · we resize it for you</small></span>
+            </label>
+            <small id="photo-help" class="field-help">Portrait (4:5) photos look best. When editing, leave empty to keep the current photo.</small>
+          </div>
+
+          <label class="field">
+            <span>name</span>
+            <input type="text" name="name" maxlength="80" required autocomplete="off" />
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>price (₹)</span>
+              <input type="number" name="price" min="1" max="100000" step="1" inputmode="numeric" required />
+            </label>
+            <label class="field">
+              <span>category</span>
+              <select name="category" required></select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>description</span>
+            <textarea name="description" rows="4" maxlength="600"></textarea>
+          </label>
+
+          <label class="switch">
+            <input type="checkbox" name="inStock" role="switch" checked />
+            <span class="switch-track" aria-hidden="true"></span>
+            <span>in stock</span>
+          </label>
+
+          <div class="upload-progress" hidden>
+            <div class="progress-label"><span class="progress-text">uploading…</span><span class="progress-pct">0%</span></div>
+            <progress max="100" value="0" aria-label="upload progress"></progress>
+          </div>
+
+          <p class="form-error" role="alert" hidden></p>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-solid form-submit">add product</button>
+            <button type="button" class="btn btn-ghost form-cancel" hidden>cancel edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="admin-card admin-inventory" aria-labelledby="inventory-title">
+        <div class="inventory-head">
+          <div>
+            <div class="eyebrow">inventory</div>
+            <h2 id="inventory-title">Your pieces.</h2>
+          </div>
+          <p class="inventory-count" aria-live="polite"></p>
+        </div>
+        <ul class="inventory-list" aria-busy="true"></ul>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

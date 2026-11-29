@@ -1,0 +1,182 @@
+/* Twisted Loops — studio admin (admin.html). Uses the tokens in style.css. */
+
+body.admin { min-height: 100vh; background: var(--cream); }
+[hidden] { display: none !important; }
+
+.admin-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px clamp(16px, 4vw, 40px);
+  border-bottom: 1px solid var(--cream-warm);
+  background: var(--surface);
+}
+.admin-brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 20px; color: var(--brand); }
+.admin-brand img { width: 34px; height: 32px; }
+.admin-brand small { font-family: var(--font-sans); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted-strong); margin-left: 6px; }
+.admin-user { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted-strong); min-width: 0; }
+.admin-email { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 40vw; }
+.admin-user .btn, .admin-panel .admin-logout { padding: 9px 18px; font-size: 11px; }
+
+.admin-main { max-width: 1200px; margin: 0 auto; padding: clamp(20px, 4vw, 48px) clamp(16px, 4vw, 40px) 80px; }
+
+.admin-card {
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: clamp(20px, 3vw, 36px);
+}
+.admin-panel { max-width: 460px; margin: 6vh auto 0; }
+.admin-loading { text-align: center; color: var(--muted-strong); font-family: var(--font-serif); font-size: 20px; }
+.admin-card .eyebrow { color: var(--muted-strong); margin-bottom: 8px; }
+.admin-card h1, .admin-card h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.15;
+  margin: 0 0 20px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.admin-card p { color: var(--ink-soft); }
+.admin-card code { background: var(--cream); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; }
+
+/* Fields */
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.field > span { font-size: 12px; letter-spacing: 0.14em; text-transform: lowercase; color: var(--muted-strong); }
+.field input[type="text"], .field input[type="email"], .field input[type="password"],
+.field input[type="number"], .field select, .field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid var(--cream-warm);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-size: 16px;            /* stops iOS zooming into fields */
+  color: var(--ink);
+}
+.field textarea { resize: vertical; min-height: 96px; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible,
+.photo-drop:focus-within, .switch input:focus-visible + .switch-track {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field-help { font-size: 12px; color: var(--muted-strong); }
+.form-error {
+  background: #f6e4dc;
+  color: #7d3a24;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+.login-form .btn, .form-submit { width: 100%; padding: 15px; }
+.form-actions { display: flex; flex-direction: column; gap: 6px; }
+.form-cancel { width: 100%; }
+
+/* Photo picker */
+.photo-drop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  max-height: 340px;
+  border: 1.5px dashed var(--brand-soft);
+  border-radius: 14px;
+  background: var(--cream);
+  cursor: pointer;
+  overflow: hidden;
+}
+.photo-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.photo-preview { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.photo-hint { text-align: center; color: var(--brand-deep); font-size: 14px; line-height: 1.5; pointer-events: none; padding: 16px; }
+.photo-hint small { color: var(--muted-strong); font-size: 12px; }
+
+/* In-stock switch */
+.switch { display: inline-flex; align-items: center; gap: 12px; margin: 4px 0 20px; cursor: pointer; font-size: 15px; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch-track { position: relative; width: 46px; height: 26px; border-radius: 999px; background: var(--cream-warm); transition: background 0.2s ease; flex: none; }
+.switch-track::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(46, 32, 22, 0.25); transition: transform 0.2s ease;
+}
+.switch input:checked + .switch-track { background: var(--brand); }
+.switch input:checked + .switch-track::after { transform: translateX(20px); }
+
+/* Upload progress */
+.upload-progress { margin-bottom: 16px; }
+.progress-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted-strong); margin-bottom: 6px; }
+.upload-progress progress { width: 100%; height: 8px; appearance: none; border: 0; border-radius: 999px; background: var(--cream-warm); overflow: hidden; }
+.upload-progress progress::-webkit-progress-bar { background: var(--cream-warm); border-radius: 999px; }
+.upload-progress progress::-webkit-progress-value { background: var(--brand); border-radius: 999px; transition: width 0.2s ease; }
+.upload-progress progress::-moz-progress-bar { background: var(--brand); border-radius: 999px; }
+
+/* Dashboard layout */
+.admin-dashboard { display: grid; gap: clamp(16px, 3vw, 28px); }
+@media (min-width: 900px) {
+  .admin-dashboard { grid-template-columns: minmax(320px, 400px) 1fr; align-items: start; }
+  .admin-form-card { position: sticky; top: 20px; }
+}
+
+/* Inventory */
+.inventory-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; }
+.inventory-head h2 { margin-bottom: 12px; }
+.inventory-count { font-size: 13px; color: var(--muted-strong); margin: 0 0 14px; }
+.inventory-list { list-style: none; margin: 0; padding: 0; }
+.inv-item {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--cream-warm);
+}
+.inv-thumb { width: 64px; height: 80px; border-radius: 8px; overflow: hidden; background: var(--cream-warm) url("../images/favicon.svg") center / 60% no-repeat; }
+.inv-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.inv-info { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; min-width: 0; }
+.inv-name { font-family: var(--font-display); font-weight: 400; font-size: 18px; line-height: 1.2; overflow-wrap: anywhere; }
+.inv-meta { font-size: 13px; color: var(--muted-strong); }
+.inv-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.inv-btn {
+  padding: 8px 14px;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--cream-warm);
+  background: #fff;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  cursor: pointer;
+}
+.inv-btn:hover { border-color: var(--brand-soft); }
+.inv-btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.inv-btn.is-danger { color: #8f3b22; }
+.inv-btn.is-danger:hover { border-color: #8f3b22; }
+.inv-btn:disabled { opacity: 0.5; cursor: progress; }
+.inv-item.is-sold-out .inv-thumb img { filter: grayscale(0.4); opacity: 0.75; }
+.inv-empty { padding: 24px 0; color: var(--muted-strong); border-top: 1px solid var(--cream-warm); }
+@media (min-width: 640px) {
+  .inv-item { grid-template-columns: 64px 1fr auto; align-items: center; }
+  .inv-actions { grid-column: auto; justify-content: flex-end; }
+}
+
+/* Notifications */
+.toast-stack {
+  position: fixed; z-index: 200; left: 50%; bottom: 20px; transform: translateX(-50%);
+  display: flex; flex-direction: column; gap: 8px; width: min(92vw, 420px);
+}
+.admin-toast {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 12px 12px 18px; border-radius: 12px; font-size: 14px;
+  background: var(--ink); color: var(--cream); box-shadow: 0 10px 30px rgba(46, 32, 22, 0.25);
+}
+.admin-toast.is-error { background: #7d3a24; }
+.admin-toast button { background: none; border: 0; color: inherit; font-size: 20px; line-height: 1; padding: 4px 8px; cursor: pointer; }
+
+@media (max-width: 420px) {
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+  .admin-brand span { font-size: 17px; }
+  .admin-email { display: none; }
+}

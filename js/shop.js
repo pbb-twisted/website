@@ -1,24 +1,19 @@
-/* Twisted Loops — shop page: category tabs + product grid */
+/* Twisted Loops — shop page: category tabs + live product grid
+   Products arrive from js/store.js (Firestore) via the "tl:products" event.
+   Everything from the database is escaped with TL.esc before display. */
 
 document.addEventListener("DOMContentLoaded", () => {
   const grid = document.querySelector(".product-grid");
   const controls = document.querySelector(".shop-controls");
   const nameEl = document.querySelector(".collection-name");
   const noteEl = document.querySelector(".collection-note");
-  if (!grid || !window.PRODUCTS) return;
+  if (!grid || !controls) return;
 
-  const products = window.PRODUCTS;
+  const { esc } = window.TL;
   const brand = (window.TL_CONFIG && window.TL_CONFIG.brand) || {};
-
-  // Configured tabs, plus an automatic tab for any category not covered.
-  const tabs = (window.SHOP_TABS || [{ id: "all", label: "all" }]).map((t) => ({ ...t }));
-  const covered = new Set(tabs.flatMap((t) => t.match || []));
-  products.forEach((p) => {
-    if (!covered.has(p.category)) {
-      covered.add(p.category);
-      tabs.push({ id: p.category, label: p.category, match: [p.category] });
-    }
-  });
+  let state = window.TL_STORE || { status: "loading", products: [] };
+  let tabs = [];
+  let currentId = null;
 
   // Line icons for each collection (stroke-only, inherit colour)
   const ICONS = {
@@ -39,80 +34,139 @@ document.addEventListener("DOMContentLoaded", () => {
   const MARK = `<svg viewBox="0 0 64 60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 50C18 41 7 33 7 21.5 7 14 12.5 9 19 9c5.5 0 9.5 3 13 7.5C35.5 12 39.5 9 45 9c6.5 0 12 5 12 12.5C57 33 46 41 32 50Z"/><path d="M12 28c10-7 26-11 42-10M14 38c12-9 26-13 40-12M18 13c4 13 13 25 26 33"/><path d="M46.5 4.5 25.5 50.5"/><path d="M46.5 4.5c1.6-1.4 4-.4 3.6 1.8-.2 1-1.1 1.6-2 1.5"/><path d="M3 55c6-3 11 1 17-1 4-1.3 7-3.4 9.5-5"/></svg>`;
 
   const iconFor = (id) => `<svg viewBox="0 0 32 32" aria-hidden="true">${ICONS[id] || ICONS.all}</svg>`;
-
+  const products = () => state.products || [];
   const itemsFor = (tab) =>
-    tab.id === "all" ? products : products.filter((p) => (tab.match || []).includes(p.category));
+    tab.id === "all" ? products() : products().filter((p) => (tab.match || []).includes(p.category));
 
-  // Build the tab bar
-  controls.setAttribute("role", "tablist");
-  controls.innerHTML = tabs.map((t) => {
-    const n = itemsFor(t).length;
-    return `
-      <button class="shop-tab" role="tab" id="tab-${t.id}" data-tab="${t.id}"
+  /* ---------- Tabs ---------- */
+
+  function computeTabs() {
+    const list = (window.SHOP_TABS || [{ id: "all", label: "all" }]).map((t) => ({ ...t }));
+    const covered = new Set(list.flatMap((t) => t.match || []));
+    products().forEach((p) => {
+      if (!covered.has(p.category)) {
+        covered.add(p.category);
+        list.push({ id: p.category, label: window.TL.categoryLabel(p.category), match: [p.category] });
+      }
+    });
+    return list;
+  }
+
+  function countLabel(tab) {
+    if (state.status === "loading") return "&nbsp;";
+    const n = itemsFor(tab).length;
+    return n ? `${n} ${n === 1 ? "piece" : "pieces"}` : "coming soon";
+  }
+
+  function buildTabs() {
+    const scroll = controls.scrollLeft;
+    tabs = computeTabs();
+    controls.setAttribute("role", "tablist");
+    controls.innerHTML = tabs.map((t) => `
+      <button class="shop-tab" role="tab" id="tab-${esc(t.id)}" data-tab="${esc(t.id)}"
               aria-selected="false" aria-controls="shop-panel" tabindex="-1">
         <span class="shop-tab-icon">${iconFor(t.id)}</span>
-        <span class="shop-tab-label">${t.label}</span>
-        <span class="shop-tab-count">${n ? `${n} ${n === 1 ? "piece" : "pieces"}` : "coming soon"}</span>
-      </button>`;
-  }).join("");
+        <span class="shop-tab-label">${esc(t.label)}</span>
+        <span class="shop-tab-count">${countLabel(t)}</span>
+      </button>`).join("");
+    controls.scrollLeft = scroll;
+  }
   grid.id = "shop-panel";
   grid.setAttribute("role", "tabpanel");
 
+  /* ---------- Cards ---------- */
+
   function productCard(p) {
+    const name = esc(p.name);
+    const media = p.image
+      ? `<div class="product-media"><img src="${esc(p.image)}" alt="${name}" loading="lazy" decoding="async" width="800" height="1000"></div>`
+      : `<div class="product-media is-placeholder" aria-hidden="true">${MARK}<span>photo coming soon</span></div>`;
+    const stock = p.inStock
+      ? `<span class="stock-pill is-in">in stock</span>`
+      : `<span class="stock-pill is-out">sold out</span>`;
+    const action = p.inStock
+      ? `<button class="add" data-add="${esc(p.id)}" aria-label="Add ${name} to bag">add to bag</button>`
+      : `<button class="add" disabled aria-label="${name} is sold out">sold out</button>`;
     return `
-      <article class="product" data-id="${p.id}">
-        ${p.image
-          ? `<div class="product-media" role="img" aria-label="${p.name}" style="background-image:url('${p.image}')"></div>`
-          : `<div class="product-media is-placeholder" aria-hidden="true">${MARK}<span>photo coming soon</span></div>`}
+      <article class="product${p.inStock ? "" : " is-sold-out"}" data-id="${esc(p.id)}">
+        ${media}
         <div class="product-body">
-          ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ""}
-          <h3>${p.name}</h3>
-          ${p.description ? `<p class="product-desc">${p.description}</p>` : ""}
+          <div class="product-meta">
+            <span class="product-category">${esc(window.TL.categoryLabel(p.category))}</span>
+            ${stock}
+          </div>
+          <h3>${name}</h3>
+          ${p.description ? `<p class="product-desc">${esc(p.description)}</p>` : ""}
           <div class="product-foot">
             <span class="price">${window.formatINR(p.price)}</span>
-            <button class="add" data-add="${p.id}" aria-label="Add ${p.name} to bag">add to bag</button>
+            ${action}
           </div>
         </div>
       </article>`;
   }
 
+  const skeletons = (n = 6) => Array.from({ length: n }, () => `
+      <div class="product is-skeleton" aria-hidden="true">
+        <div class="product-media"></div>
+        <div class="product-body">
+          <span class="sk sk-line sk-short"></span>
+          <span class="sk sk-line"></span>
+          <span class="sk sk-line sk-mid"></span>
+          <div class="product-foot"><span class="sk sk-line sk-short"></span><span class="sk sk-pill"></span></div>
+        </div>
+      </div>`).join("");
+
   function emptyState(tab) {
     const wa = brand.whatsapp
-      ? `<a class="btn" href="${brand.whatsapp}?text=${encodeURIComponent("Hi Twisted Loops! I'd love a custom " + tab.label + " piece.")}" target="_blank" rel="noopener">commission a piece</a>`
+      ? `<a class="btn" href="${esc(brand.whatsapp)}?text=${encodeURIComponent("Hi Twisted Loops! I'd love a custom " + tab.label + " piece.")}" target="_blank" rel="noopener">commission a piece</a>`
       : "";
     const ig = brand.instagram
-      ? `<a class="btn btn-ghost" href="${brand.instagram}" target="_blank" rel="noopener">follow for new drops</a>`
+      ? `<a class="btn btn-ghost" href="${esc(brand.instagram)}" target="_blank" rel="noopener">follow for new drops</a>`
       : "";
+    const failed = state.status === "error";
     return `
       <div class="shop-empty">
-        <div class="eyebrow">on the hook</div>
-        <h3>${tab.label}, coming soon.</h3>
-        <p>We're stitching the first pieces for this collection. Want one made just for you?</p>
+        <div class="eyebrow">${failed ? "a dropped stitch" : "on the hook"}</div>
+        <h3>${failed ? "we couldn't load the shop." : `${esc(tab.label)}, coming soon.`}</h3>
+        <p>${failed
+          ? "Please check your connection and refresh. You can always order on WhatsApp."
+          : "We're stitching the first pieces for this collection. Want one made just for you?"}</p>
         <div class="shop-empty-actions">${wa}${ig}</div>
       </div>`;
   }
 
+  /* ---------- Rendering ---------- */
+
   function select(id, { focus = false, updateHash = true } = {}) {
     const tab = tabs.find((t) => t.id === id) || tabs[0];
+    currentId = tab.id;
     controls.querySelectorAll(".shop-tab").forEach((b) => {
       const on = b.dataset.tab === tab.id;
       b.classList.toggle("active", on);
       b.setAttribute("aria-selected", on ? "true" : "false");
       b.tabIndex = on ? 0 : -1;
       if (on && focus) b.focus();
-      if (on) b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+      if (on && updateHash) b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
     });
     grid.setAttribute("aria-labelledby", `tab-${tab.id}`);
     if (nameEl) nameEl.textContent = tab.id === "all" ? "all pieces." : `${tab.label}.`;
     if (noteEl) noteEl.textContent = tab.note || "";
 
-    const items = itemsFor(tab);
-    grid.classList.toggle("is-empty", items.length === 0);
-    grid.innerHTML = items.length ? items.map(productCard).join("") : emptyState(tab);
+    if (state.status === "loading") {
+      grid.classList.remove("is-empty");
+      grid.setAttribute("aria-busy", "true");
+      grid.innerHTML = skeletons();
+    } else {
+      const items = itemsFor(tab);
+      grid.removeAttribute("aria-busy");
+      grid.classList.toggle("is-empty", items.length === 0);
+      grid.innerHTML = items.length ? items.map(productCard).join("") : emptyState(tab);
+    }
 
     if (updateHash) {
       history.replaceState(null, "", tab.id === "all" ? location.pathname : `#${tab.id}`);
     }
+    updateArrows();
   }
 
   controls.addEventListener("click", (e) => {
@@ -150,16 +204,15 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   const prevBtn = arrow("prev");
   const nextBtn = arrow("next");
-  const updateArrows = () => {
+  function updateArrows() {
     const max = controls.scrollWidth - controls.clientWidth;
     nav.classList.toggle("can-prev", controls.scrollLeft > 4);
     nav.classList.toggle("can-next", controls.scrollLeft < max - 4);
     prevBtn.disabled = controls.scrollLeft <= 4;
     nextBtn.disabled = controls.scrollLeft >= max - 4;
-  };
+  }
   controls.addEventListener("scroll", updateArrows, { passive: true });
   window.addEventListener("resize", updateArrows);
-  updateArrows();
 
   // Open a tab from the link, e.g. shop.html#keychains
   const ALIASES = { dress: "dresses" };
@@ -169,5 +222,15 @@ document.addEventListener("DOMContentLoaded", () => {
     return tabs.some((t) => t.id === id) ? id : "all";
   };
   window.addEventListener("hashchange", () => select(fromHash(), { updateHash: false }));
+
+  // Re-render whenever the catalogue changes (live from Firestore)
+  document.addEventListener("tl:products", (e) => {
+    state = e.detail;
+    buildTabs();
+    const keep = currentId && tabs.some((t) => t.id === currentId) ? currentId : fromHash();
+    select(keep, { updateHash: false });
+  });
+
+  buildTabs();
   select(fromHash(), { updateHash: false });
 });

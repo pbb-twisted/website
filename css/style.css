@@ -1049,3 +1049,68 @@ p { margin: 0 0 1em; }
   .hero-values { font-size: 10px; letter-spacing: 0.16em; flex-wrap: nowrap; }
   .hero-values span { padding: 0 10px; white-space: nowrap; }
 }
+
+/* ==========================================================================
+   Live catalogue (Firestore): photos, category, stock, skeletons
+   ========================================================================== */
+.product-media { position: relative; overflow: hidden; }
+.product-media img { width: 100%; height: 100%; object-fit: cover; }
+.product-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-bottom: 8px;
+}
+@media (max-width: 520px) { .product-meta { justify-content: flex-start; } }
+.product-category {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-strong);
+}
+.stock-pill {
+  flex: none;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid currentColor;
+}
+.stock-pill.is-in { color: #4f5a35; }
+.stock-pill.is-out { color: var(--terracotta); }
+.product.is-sold-out .product-media img { filter: grayscale(0.35) opacity(0.8); }
+.product .add:disabled {
+  background: transparent;
+  color: var(--muted-strong);
+  border: 1px solid var(--cream-warm);
+  cursor: not-allowed;
+}
+
+/* Loading skeletons */
+.product.is-skeleton { pointer-events: none; }
+.product.is-skeleton:hover { transform: none; box-shadow: var(--shadow-card); }
+.product.is-skeleton .product-media,
+.sk {
+  background: linear-gradient(100deg, var(--cream-warm) 30%, var(--surface) 50%, var(--cream-warm) 70%);
+  background-size: 300% 100%;
+  animation: tl-shimmer 1.4s ease-in-out infinite;
+}
+.sk { display: block; border-radius: 6px; }
+.sk-line { height: 12px; width: 100%; margin-bottom: 10px; }
+.sk-short { width: 40%; }
+.sk-mid { width: 70%; }
+.sk-pill { height: 32px; width: 96px; border-radius: var(--radius-pill); }
+.product.is-skeleton .product-foot .sk-line { margin: 0; }
+@keyframes tl-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .product.is-skeleton .product-media, .sk { animation: none; }
+}
+
+/* Bag: photo thumbnails and sold-out notes */
+.cart-item .thumb { overflow: hidden; }
+.cart-item .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.cart-item.is-sold-out .thumb, .cart-item.is-sold-out .line-total { opacity: 0.5; }
+.cart-note { font-size: 12px; color: var(--terracotta); margin: 0 0 4px; }

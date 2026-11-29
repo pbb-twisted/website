@@ -1,5 +1,7 @@
 /* Twisted Loops — cart + checkout
-   - Cart is persisted in localStorage.
+   - Cart is persisted in localStorage as [{ id, qty }] only. Names, prices
+     and photos always come from the live catalogue (js/store.js), never
+     from what is saved in the browser.
    - Checkout uses Razorpay Standard Checkout (test mode by default).
    - Replace RAZORPAY_KEY_ID in js/config.js with your own Key ID.
    - For real orders, you'll also want a tiny backend to create orders
@@ -28,6 +30,8 @@
   }
 
   function addItem(id) {
+    const p = findProduct(id);
+    if (!p || !p.inStock) { toast("sorry, that piece is sold out"); return; }
     const existing = state.items.find((i) => i.id === id);
     if (existing) existing.qty += 1;
     else state.items.push({ id, qty: 1 });
@@ -54,8 +58,16 @@
   function totalAmount() {
     return state.items.reduce((sum, i) => {
       const p = findProduct(i.id);
-      return sum + (p ? p.price * i.qty : 0);
+      return sum + (p && p.inStock ? p.price * i.qty : 0);
     }, 0);
+  }
+
+  // Checkout only when every bag item is known and still in stock.
+  function canCheckout() {
+    return state.items.length > 0 && state.items.every((i) => {
+      const p = findProduct(i.id);
+      return p && p.inStock;
+    });
   }
 
   function openCart() {
@@ -89,15 +101,27 @@
       return;
     }
 
+    const store = window.TL_STORE || {};
+    if (store.status !== "ready" && !state.items.some((i) => findProduct(i.id))) {
+      body.innerHTML = store.status === "error" || store.status === "unconfigured"
+        ? '<div class="cart-empty">we couldn\'t load your bag right now.<br>please refresh in a moment.</div>'
+        : '<div class="cart-empty">loading your bag…</div>';
+      if (totalEl) totalEl.textContent = window.formatINR(0);
+      if (checkoutBtn) checkoutBtn.setAttribute("disabled", "disabled");
+      return;
+    }
+
     body.innerHTML = state.items.map((it) => {
       const p = findProduct(it.id);
       if (!p) return "";
       const line = p.price * it.qty;
+      const esc = window.TL.esc;
       return `
-        <div class="cart-item" data-id="${p.id}">
-          <div class="thumb${p.image ? "" : " is-placeholder"}"${p.image ? ` style="background-image:url('${p.image}')"` : ""}></div>
+        <div class="cart-item${p.inStock ? "" : " is-sold-out"}" data-id="${esc(p.id)}">
+          <div class="thumb${p.image ? "" : " is-placeholder"}">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ""}</div>
           <div>
-            <div class="name">${p.name}</div>
+            <div class="name">${esc(p.name)}</div>
+            ${p.inStock ? "" : '<div class="cart-note">sold out — remove to check out</div>'}
             <div class="meta">
               <span class="qty">
                 <button data-action="dec" aria-label="decrease">−</button>
@@ -112,7 +136,7 @@
     }).join("");
 
     if (totalEl) totalEl.textContent = window.formatINR(totalAmount());
-    if (checkoutBtn) checkoutBtn.removeAttribute("disabled");
+    if (checkoutBtn) checkoutBtn.toggleAttribute("disabled", !canCheckout());
   }
 
   function toast(msg) {
@@ -131,7 +155,7 @@
   /* ---------------- Razorpay checkout ---------------- */
 
   function openCheckout() {
-    if (state.items.length === 0) return;
+    if (!canCheckout()) { toast("please remove sold-out pieces first"); return; }
     const amountINR = totalAmount();
     const key = (window.TL_CONFIG && window.TL_CONFIG.razorpayKeyId) || "";
 
@@ -232,6 +256,17 @@
   });
 
   document.addEventListener("DOMContentLoaded", render);
+
+  // When the live catalogue arrives or changes, drop pieces that no longer
+  // exist and refresh names, prices and stock in the bag.
+  document.addEventListener("tl:products", (e) => {
+    if (e.detail.status === "ready") {
+      const before = state.items.length;
+      state.items = state.items.filter((i) => findProduct(i.id));
+      if (state.items.length !== before) save();
+    }
+    render();
+  });
 
   // expose minimal API
   window.TL_CART = { add: addItem, open: openCart, close: closeCart };

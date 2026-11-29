@@ -8,9 +8,14 @@ Brand files (keep these here):
 
 ## Product photos
 
-Put each product photo in the folder for its shop collection:
+Product photos are now uploaded from **`admin.html`** and stored in
+Firebase Storage (see `FIREBASE_SETUP.md`). You don't need to put them in
+this folder. The admin page resizes and compresses each photo for you.
 
-| Folder | Shop tab | Category to use in `js/products.js` |
+The category folders below are kept for **site photos** you might add
+later (e.g. a homepage banner per collection). Each matches a shop tab:
+
+| Folder | Shop tab | Category value |
 | --- | --- | --- |
 | `bags/` | bags | `bags` |
 | `dresses/` | dresses | `dresses` |
@@ -24,24 +29,8 @@ Put each product photo in the folder for its shop collection:
 | `home-decor/` | home decor | `home` |
 | `pouches/` | pouches | `pouches` |
 
-### Tips
+### Photo tips (for uploads too)
 
-- **Name files in lowercase with dashes**, e.g. `sage-tote-1.jpg`. Avoid spaces and capital letters, because web addresses are case-sensitive.
 - **Use a portrait shape (4:5)**, about 1200 × 1500 pixels. The shop cards are this shape.
-- **Save as JPG or WebP under about 300 KB**, so pages load quickly on phones.
 - **Photograph on a plain, light background in daylight**, so all products look consistent.
-
-Then point the product at its photo in `js/products.js`:
-
-```js
-{
-  id: "tl-sage-tote",
-  name: "Sage Everyday Tote",
-  price: 1899,
-  category: "bags",
-  image: "images/bags/sage-tote-1.jpg",
-  description: "..."
-}
-```
-
-A product without an `image` shows the Twisted Loops logo with "photo coming soon".
+- **Name files in lowercase with dashes**, e.g. `sage-tote-1.jpg`, if you add any here.

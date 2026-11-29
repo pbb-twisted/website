@@ -1,0 +1,55 @@
+rules_version = '2';
+
+// Twisted Loops — Firestore security rules
+// Paste into Firebase Console → Firestore Database → Rules → Publish.
+// Replace REPLACE_WITH_ADMIN_UID with your UID (Authentication → Users).
+//
+// Anyone may READ products (the shop is public).
+// Only the admin UID may create, update or delete them — and every write
+// must have the right shape, so even the admin can't save a broken product.
+// Note: "signed in" is NOT enough. Anyone can create a Firebase account
+// with the public web config, so we check the exact UID.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid in ['REPLACE_WITH_ADMIN_UID'];
+    }
+
+    function validProduct(d) {
+      return d.keys().hasOnly(['name', 'price', 'category', 'description', 'inStock',
+                               'imageUrl', 'imagePath', 'createdAt', 'updatedAt'])
+        && d.keys().hasAll(['name', 'price', 'category', 'inStock', 'imageUrl', 'imagePath'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 80
+        && d.price is int && d.price >= 1 && d.price <= 100000
+        && d.category is string && d.category.matches('^[a-z0-9-]{1,40}$')
+        && d.get('description', '') is string && d.get('description', '').size() <= 600
+        && d.inStock is bool
+        && d.imageUrl is string && d.imageUrl.size() <= 1000
+        && d.imageUrl.matches('^https://firebasestorage[.]googleapis[.]com/.*')
+        && d.imagePath is string && d.imagePath.matches('^products/[A-Za-z0-9]+/[0-9]+[.](webp|jpg)$')
+        && d.updatedAt == request.time;
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+
+      allow create: if isAdmin()
+        && validProduct(request.resource.data)
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if isAdmin()
+        && validProduct(request.resource.data)
+        && request.resource.data.get('createdAt', null) == resource.data.get('createdAt', null);
+
+      allow delete: if isAdmin();
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -19,44 +19,50 @@ Then visit <http://localhost:5173>.
 
 ```
 /
-├── index.html         # Home
-├── shop.html          # Shop (product grid + filters)
-├── about.html         # About
-├── css/style.css      # All styling
+├── index.html           # Home
+├── shop.html            # Shop (category tabs + live product grid)
+├── about.html           # About
+├── admin.html           # Studio admin: sign in, add/edit/delete products
+├── css/style.css        # Site styling
+├── css/admin.css        # Admin styling
 ├── js/
-│   ├── config.js      # Edit: Razorpay key + brand info
-│   ├── products.js    # Edit: your product catalog
-│   ├── cart.js        # Cart + checkout logic
-│   ├── shop.js        # Shop page rendering + filters
-│   └── main.js        # Shared UI (nav, newsletter, year)
-└── images/            # Drop your own product photos here
+│   ├── config.js        # Edit: Razorpay key + brand info
+│   ├── firebase-config.js # Edit: Firebase project settings + admin UID
+│   ├── firebase.js      # Loads the Firebase SDK (pinned version)
+│   ├── store.js         # Live products from Firestore
+│   ├── products.js      # Shop tabs, price format, safety helpers
+│   ├── cart.js          # Cart + checkout logic
+│   ├── shop.js          # Shop page rendering + tabs
+│   ├── admin.js         # Admin page logic
+│   ├── image-tools.js   # Photo compression before upload
+│   └── main.js          # Shared UI (nav, year)
+├── firestore.rules      # Database security rules (paste into Firebase)
+├── storage.rules        # Photo storage security rules (paste into Firebase)
+├── FIREBASE_SETUP.md    # Step-by-step Firebase setup
+├── tests/               # Automated browser tests
+└── images/              # Brand files and optional site photos
 ```
 
 ## Edit your products
 
-Open `js/products.js` and update the array. Each product needs:
+Products live in Firebase. Open `/admin.html`, sign in, and use the form
+to add a piece (photo, name, price, category, description, in stock).
+The inventory list lets you edit, mark sold out or delete. Changes appear
+on the shop page straight away. First-time setup: see
+[FIREBASE_SETUP.md](FIREBASE_SETUP.md).
 
-```js
-{
-  id: "tl-unique-id",       // keep stable; used by the cart
-  name: "Olive Bucket Bag",
-  price: 1999,              // in INR (whole rupees)
-  category: "bags",         // becomes a filter chip on the shop page
-  image: "images/olive-bucket.jpg",
-  badge: "new",             // optional, e.g. "bestseller"
-  description: "..."
-}
+To add or rename a shop tab, edit `window.SHOP_TABS` in `js/products.js`;
+the admin category list follows it.
+
+## Run the tests
+
+```bash
+python3 -m http.server 5173 &
+node tests/firebase.test.cjs
 ```
 
-Any new category you add automatically becomes a filter chip at the top of the shop page.
-
-## Replace the placeholder photos
-
-The site currently uses stock photos from Unsplash. To use your own:
-
-1. Drop images into the `images/` folder (recommend 1200px wide, JPG/WEBP).
-2. In `js/products.js`, change each `image: "..."` to the local path (e.g. `images/olive-bucket.jpg`).
-3. In `index.html`, the hero and gallery images are inline — swap the Unsplash URLs for `images/your-file.jpg`.
+The tests use fake Firebase modules (`tests/firebase-mock/`), so they need
+no Firebase project or internet.
 
 ## Set up payments (Razorpay)
 

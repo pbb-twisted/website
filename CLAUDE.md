@@ -52,22 +52,32 @@ audit logging of admin actions.
 Work on a branch and open a pull request; the owner merges. Do not push to
 `main` directly.
 
-## Current state (as of 28 Nov 2026)
+## Current state (as of 29 Nov 2026)
 
 - Static site on **GitHub Pages**, custom domain `twistedloops.co.in`
-  (registered at GoDaddy; see `CNAME`).
-- Plain HTML/CSS/JS, no build step, no tests:
-  `index.html`, `shop.html`, `about.html`, `css/style.css`,
-  `js/config.js` (brand details, Razorpay Key ID — currently empty),
-  `js/products.js` (hard-coded catalogue), `js/cart.js` (cart in
-  localStorage; checkout), `js/shop.js` (shop grid + filters),
-  `js/main.js` (nav, year).
-- Products and homepage/gallery photos are **template placeholders**
-  (Unsplash stock images, invented names and prices) awaiting real content.
+  (registered at GoDaddy; see `CNAME`). Plain HTML/CSS/JS, no build step.
+- **Firebase** (modular SDK 10.14.1 from the gstatic CDN, pinned in
+  `js/firebase.js`) is the backend, chosen by the owner on 29 Nov 2026:
+  - Firestore `products` collection: `name`, `price` (int rupees),
+    `category` (a `SHOP_TABS` id), `description`, `inStock`, `imageUrl`,
+    `imagePath`, `createdAt`, `updatedAt`.
+  - Storage `products/{productId}/{timestamp}.webp|jpg`, compressed in the
+    browser (`js/image-tools.js`). Storage requires the **Blaze** plan; the
+    bucket must be in a US region to stay within the no-cost allowance.
+  - Auth email/password; only UIDs listed in `firestore.rules`,
+    `storage.rules` and `ADMIN_UIDS` (`js/firebase-config.js`) may write.
+    Signed-in is not enough: anyone can create an account.
+- Pages: `index.html`, `shop.html` (live grid via `js/store.js` →
+  `tl:products` event → `js/shop.js`, `js/cart.js`), `about.html`,
+  `admin.html` (`js/admin.js`). Escape all database text with `TL.esc` and
+  images with `TL.safeImageUrl` (`js/products.js`).
+- Tests: `node tests/firebase.test.cjs` (Playwright, fake Firebase modules
+  in `tests/firebase-mock/`) against `python3 -m http.server 5173`.
 - Checkout opens WhatsApp with the order prefilled when no Razorpay key is
   set. The client-side Razorpay path in `cart.js` has no server verification
   and must not be used for real payments.
-- No backend: no accounts, database, uploads, admin or order records.
+- No customer accounts, orders or payments backend yet. No backups of
+  Firestore yet.
 - Contact email: pbbeenutwistedloops@gmail.com. Instagram `@twisted_l00ps`,
   WhatsApp +91 80780 43005. Ships within India.
 
@@ -91,10 +101,16 @@ Work on a branch and open a pull request; the owner merges. Do not push to
 - **Free tiers only** for now. Check a service's terms allow commercial use
   before relying on it — e.g. Vercel's Hobby plan is not intended for
   commercial sites.
+- **Firebase** for products, photos and admin sign-in (29 Nov 2026, owner's
+  request). Storage needs Blaze; keep usage inside the no-cost allowance and
+  a budget alert set.
 - Supabase's free plan has no automatic backups and pauses after a week of
   inactivity; any design using it must include our own scheduled backups.
 
 ## Proposed (NOT yet approved — do not start without the owner's go-ahead)
+
+Now that Firebase is in use, revisit this plan with the owner before stage 2;
+Firebase may replace Supabase here.
 
 Next.js + TypeScript (strict) · Cloudflare Workers via OpenNext (free plan:
 3 MiB compressed limit) · Supabase (Postgres, Auth, Storage) · Razorpay Orders
