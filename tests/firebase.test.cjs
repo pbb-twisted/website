@@ -263,7 +263,7 @@ async function newPage(browser, { configured = true, delay = 0, fail = false, se
     check(await page.evaluate((p) => !window.__fb.files[p], newPath), "delete removes the photo from Storage");
     await page.waitForSelector(`.inv-item[data-id="${id}"]`, { state: "detached" });
     check(true, "delete removes the product from Firestore and the list");
-    await page.screenshot({ path: process.env.SHOT_DIR ? path.join(process.env.SHOT_DIR, "admin-mobile.png") : "/dev/null", fullPage: true });
+    if (process.env.SHOT_DIR) await page.screenshot({ path: path.join(process.env.SHOT_DIR, "admin-mobile.png"), fullPage: true });
 
     await page.click(".admin-bar .admin-logout");
     await page.waitForSelector('[data-view="login"]:not([hidden])');
