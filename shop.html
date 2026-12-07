@@ -12,7 +12,7 @@
   <meta property="og:description" content="Shop handmade crochet bags, pouches and home goods by Twisted Loops. Slow-stitched in India." />
   <meta property="og:url" content="https://twistedloops.co.in/shop.html" />
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
-  <meta name="theme-color" content="#ece4db" />
+  <meta name="theme-color" content="#f5ede0" />
   <meta property="og:image" content="https://twistedloops.co.in/images/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -31,6 +31,9 @@
       <div class="nav-left">
         <a href="index.html">home</a>
         <a href="shop.html">shop</a>
+        <a href="studio.html">studio</a>
+        <a href="yarn.html">yarn</a>
+        <a href="learn.html">learn</a>
         <a href="about.html">about</a>
       </div>
       <a href="index.html" class="brand"><svg class="brand-mark" viewBox="0 0 64 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><defs> <clipPath id="tl-heart-h"><path d="M32 50C18 41 7 33 7 21.5 7 14 12.5 9 19 9c5.5 0 9.5 3 13 7.5C35.5 12 39.5 9 45 9c6.5 0 12 5 12 12.5C57 33 46 41 32 50Z"/></clipPath> </defs> <path d="M32 50C18 41 7 33 7 21.5 7 14 12.5 9 19 9c5.5 0 9.5 3 13 7.5C35.5 12 39.5 9 45 9c6.5 0 12 5 12 12.5C57 33 46 41 32 50Z"/> <g clip-path="url(#tl-heart-h)" stroke-width="1.5"> <path d="M6 27c12-9 30-14 52-12"/> <path d="M8 35c14-11 32-17 50-15"/> <path d="M14 44c12-12 28-18 44-18"/> <path d="M14 6c4 14 14 28 30 40"/> <path d="M24 5c3 13 12 26 28 36"/> </g> <path d="M46.5 4.5 25.5 50.5"/> <path d="M46.5 4.5c1.6-1.4 4-.4 3.6 1.8-.2 1-1.1 1.6-2 1.5"/> <path d="M3 55c6-3 11 1 17-1 4-1.3 7-3.4 9.5-5"/> <path d="M36 51.5c3.5 2.3 8 2.6 10.5.4 1.6-1.4 1-3.6-.9-3.6-2 0-2.6 2.6-.6 4 2.4 1.7 6.4 1.2 9-.8"/></svg><span>twisted <em>loops</em></span></a>
@@ -41,16 +44,16 @@
     </nav>
   </header>
 
+  <section class="shop-hero-v2">
+    <span class="chapter-eyebrow">the collection</span>
+    <h1>handmade pieces,<br><em>slow-stitched</em> for you.</h1>
+    <p>Each piece is made to order in small batches. Allow 5–7 days before dispatch.</p>
+    <div class="chapter-ctas" style="justify-content: center; margin-top: 28px;">
+      <a class="btn" href="https://wa.me/918078043005?text=Hi%20Twisted%20Loops!%20I%27d%20love%20some%20help%20choosing%20a%20piece." target="_blank" rel="noopener">need help choosing? chat with us →</a>
+    </div>
+  </section>
+
   <main class="store">
-    <section class="store-head">
-      <h1 class="store-title">shop. <span>Handmade pieces, slow-stitched for you.</span></h1>
-      <a class="store-help" href="https://wa.me/918078043005?text=Hi%20Twisted%20Loops!%20I%27d%20love%20some%20help%20choosing%20a%20piece." target="_blank" rel="noopener">
-        <span class="store-help-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8.5 8.5h7M8.5 11.5h4.5"/></svg>
-        </span>
-        <span><strong>Need help choosing?</strong> Chat with the maker <span aria-hidden="true">›</span></span>
-      </a>
-    </section>
 
     <nav class="shop-nav" aria-label="shop collections">
       <div class="shop-controls" role="tablist" aria-label="collections"></div>
@@ -158,9 +161,11 @@
 
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script src="js/config.js"></script>
+  <script src="js/firebase-config.js"></script>
   <script src="js/products.js"></script>
   <script src="js/cart.js"></script>
   <script src="js/shop.js"></script>
   <script src="js/main.js"></script>
+  <script type="module" src="js/firebase-data.js"></script>
 </body>
 </html>
