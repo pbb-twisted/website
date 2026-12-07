@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crochet Studio — Twisted Loops</title>
+  <meta name="description" content="Sketch your custom crochet piece. Pick colours, draw a shape, send it to the maker. A one-of-one made just for you." />
+  <link rel="canonical" href="https://twistedloops.co.in/studio.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Twisted Loops" />
+  <meta property="og:title" content="Crochet Studio — Twisted Loops" />
+  <meta property="og:description" content="Sketch your custom crochet piece. Pick colours, draw a shape, send it to the maker." />
+  <meta property="og:url" content="https://twistedloops.co.in/studio.html" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#f5ede0" />
+  <meta property="og:image" content="https://twistedloops.co.in/images/og-image.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="primary">
+      <button class="nav-toggle" aria-label="menu" aria-expanded="false">☰</button>
+      <div class="nav-left">
+        <a href="index.html">home</a>
+        <a href="shop.html">shop</a>
+        <a href="studio.html">studio</a>
+        <a href="yarn.html">yarn</a>
+        <a href="learn.html">learn</a>
+        <a href="about.html">about</a>
+      </div>
+      <a href="index.html" class="brand"><svg class="brand-mark" viewBox="0 0 64 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><defs><clipPath id="tl-heart-h"><path d="M32 50C18 41 7 33 7 21.5 7 14 12.5 9 19 9c5.5 0 9.5 3 13 7.5C35.5 12 39.5 9 45 9c6.5 0 12 5 12 12.5C57 33 46 41 32 50Z"/></clipPath></defs><path d="M32 50C18 41 7 33 7 21.5 7 14 12.5 9 19 9c5.5 0 9.5 3 13 7.5C35.5 12 39.5 9 45 9c6.5 0 12 5 12 12.5C57 33 46 41 32 50Z"/><g clip-path="url(#tl-heart-h)" stroke-width="1.5"><path d="M6 27c12-9 30-14 52-12"/><path d="M8 35c14-11 32-17 50-15"/><path d="M14 44c12-12 28-18 44-18"/><path d="M14 6c4 14 14 28 30 40"/><path d="M24 5c3 13 12 26 28 36"/></g><path d="M46.5 4.5 25.5 50.5"/><path d="M46.5 4.5c1.6-1.4 4-.4 3.6 1.8-.2 1-1.1 1.6-2 1.5"/><path d="M3 55c6-3 11 1 17-1 4-1.3 7-3.4 9.5-5"/><path d="M36 51.5c3.5 2.3 8 2.6 10.5.4 1.6-1.4 1-3.6-.9-3.6-2 0-2.6 2.6-.6 4 2.4 1.7 6.4 1.2 9-.8"/></svg><span>twisted <em>loops</em></span></a>
+      <div class="nav-right">
+        <a href="shop.html">shop</a>
+        <button class="nav-cart" aria-label="open bag">bag<span class="count">0</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="chapter chapter--cream studio-hero">
+    <div class="chapter-grid">
+      <div class="chapter-copy center reveal">
+        <span class="chapter-eyebrow">crochet studio · beta</span>
+        <h1 class="chapter-title">design your <em>own</em>.</h1>
+        <p class="chapter-sub">Sketch a shape. Pick your palette. Send it to the maker and we'll handcraft a one-of-one piece — just for you.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDIO WORKSPACE -->
+  <section class="studio-wrap">
+    <div class="studio" data-role="studio">
+
+      <!-- Toolbar -->
+      <aside class="studio-tools" aria-label="drawing tools">
+        <div class="tool-block">
+          <label class="tool-label">colour</label>
+          <div class="color-palette" data-role="palette"></div>
+          <div class="color-custom">
+            <input type="color" id="customColor" value="#3a2518" aria-label="custom colour">
+            <span class="swatch-active" data-role="active-swatch"></span>
+            <span class="swatch-hex" data-role="active-hex">#3a2518</span>
+          </div>
+        </div>
+
+        <div class="tool-block">
+          <label class="tool-label">brush size</label>
+          <div class="size-row" data-role="sizes">
+            <button class="size-btn" data-size="3"><span style="width:3px;height:3px"></span></button>
+            <button class="size-btn active" data-size="8"><span style="width:8px;height:8px"></span></button>
+            <button class="size-btn" data-size="16"><span style="width:16px;height:16px"></span></button>
+            <button class="size-btn" data-size="28"><span style="width:28px;height:28px"></span></button>
+          </div>
+        </div>
+
+        <div class="tool-block">
+          <label class="tool-label">tool</label>
+          <div class="tool-row">
+            <button class="tool-btn active" data-tool="pen" title="pen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 10-10-3-3L5 16l-1 4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              pen
+            </button>
+            <button class="tool-btn" data-tool="eraser" title="eraser">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20h12M14 4L4 14l6 6 10-10-6-6z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+              eraser
+            </button>
+          </div>
+        </div>
+
+        <div class="tool-block">
+          <label class="tool-label">history</label>
+          <div class="tool-row">
+            <button class="tool-btn" data-role="undo" title="undo (⌘Z)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l4-4M4 11l4 4M4 11h10a5 5 0 0 1 0 10h-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              undo
+            </button>
+            <button class="tool-btn" data-role="redo" title="redo (⌘⇧Z)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11l-4-4M20 11l-4 4M20 11H10a5 5 0 0 0 0 10h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              redo
+            </button>
+          </div>
+          <button class="tool-btn tool-btn-danger" data-role="clear">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M9 6V4h6v2M7 6l1 14h8l1-14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            clear canvas
+          </button>
+        </div>
+
+        <div class="tool-block">
+          <label class="tool-label">reference (optional)</label>
+          <label class="tool-btn tool-upload" for="refUpload">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            upload image
+          </label>
+          <input type="file" id="refUpload" accept="image/*" hidden>
+          <button class="tool-btn" data-role="clear-ref" hidden>remove reference</button>
+        </div>
+      </aside>
+
+      <!-- Canvas -->
+      <div class="studio-canvas-wrap">
+        <div class="canvas-frame" data-role="frame">
+          <canvas id="studioCanvas" width="900" height="900" aria-label="drawing canvas"></canvas>
+        </div>
+        <p class="canvas-hint">tip · click, drag or use your finger to draw. not sure where to start? sketch the <em>shape</em>, we'll handle the stitches.</p>
+      </div>
+
+      <!-- Right panel: product + actions -->
+      <aside class="studio-panel">
+        <div class="tool-block">
+          <label class="tool-label">base product</label>
+          <select id="baseProduct" class="studio-select">
+            <option value="tote">tote bag</option>
+            <option value="shoulder">shoulder bag</option>
+            <option value="bucket">bucket bag</option>
+            <option value="market">market bag</option>
+            <option value="dress">dress</option>
+            <option value="top">top / crop</option>
+            <option value="scrunchie">scrunchie</option>
+            <option value="bow">hair bow</option>
+            <option value="bouquet">bouquet</option>
+            <option value="keychain">keychain</option>
+            <option value="greeting">greeting card</option>
+            <option value="baby-blanket">baby blanket</option>
+            <option value="baby-bonnet">baby bonnet</option>
+            <option value="coaster">coaster</option>
+            <option value="pouch">pouch</option>
+            <option value="festive">festive decor</option>
+            <option value="custom">something else (tell us)</option>
+          </select>
+        </div>
+
+        <div class="tool-block">
+          <label class="tool-label">approx size</label>
+          <select id="baseSize" class="studio-select">
+            <option value="S">small</option>
+            <option value="M" selected>medium</option>
+            <option value="L">large</option>
+            <option value="XL">extra large</option>
+            <option value="custom">custom size (tell us)</option>
+          </select>
+        </div>
+
+        <div class="tool-block">
+          <label class="tool-label">a note (optional)</label>
+          <textarea id="studioNote" class="studio-textarea" rows="3" placeholder="e.g. &ldquo;Please use natural cotton. I want something soft for everyday.&rdquo;"></textarea>
+        </div>
+
+        <div class="studio-tips">
+          <h4>designing tips</h4>
+          <ul>
+            <li>Think shape and palette — we'll handle the stitches.</li>
+            <li>Bigger, bolder blocks of colour translate better to crochet.</li>
+            <li>Not sure which yarn? <a href="yarn.html">Read the guide →</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom action bar -->
+    <div class="studio-actions">
+      <button class="btn" data-role="download">
+        <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M12 4v12M8 12l4 4 4-4M4 20h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        download design
+      </button>
+      <button class="btn btn-solid" data-role="send">
+        <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M20 12l-16 8 3-8-3-8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        send to maker
+      </button>
+      <span class="studio-action-note">the design downloads first — attach it to the WhatsApp chat that opens.</span>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="chapter chapter--surface">
+    <div class="chapter-head center reveal">
+      <span class="chapter-eyebrow">how it works</span>
+      <h2 class="chapter-title sm">from <em>sketch</em> to stitch.</h2>
+    </div>
+    <div class="howit-grid">
+      <article class="howit reveal">
+        <div class="howit-num">1</div>
+        <h3>sketch your idea.</h3>
+        <p>Draw a shape, a motif, a palette, or just a feeling. Doesn't need to be perfect — stick figures welcome.</p>
+      </article>
+      <article class="howit reveal d1">
+        <div class="howit-num">2</div>
+        <h3>send it to us.</h3>
+        <p>We'll get your sketch and your base product on WhatsApp. No forms, no portal — just a chat.</p>
+      </article>
+      <article class="howit reveal d2">
+        <div class="howit-num">3</div>
+        <h3>we quote + make.</h3>
+        <p>You'll see the quote within a day. Approve it and we start crocheting. Delivered in 2–4 weeks.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- COMING SOON — AI -->
+  <section class="chapter chapter--cognac">
+    <div class="chapter-grid">
+      <div class="chapter-copy center reveal">
+        <span class="chapter-eyebrow">coming soon</span>
+        <h2 class="chapter-title">ai <em>preview</em>.</h2>
+        <p class="chapter-sub">Soon you'll be able to tap a button and see your sketch turned into a photorealistic crochet piece — before you commit. Until then, we'll bring it to life ourselves.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <svg class="footer-mark" viewBox="0 0 64 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><defs><clipPath id="tl-heart-f"><path d="M32 50C18 41 7 33 7 21.5 7 14 12.5 9 19 9c5.5 0 9.5 3 13 7.5C35.5 12 39.5 9 45 9c6.5 0 12 5 12 12.5C57 33 46 41 32 50Z"/></clipPath></defs><path d="M32 50C18 41 7 33 7 21.5 7 14 12.5 9 19 9c5.5 0 9.5 3 13 7.5C35.5 12 39.5 9 45 9c6.5 0 12 5 12 12.5C57 33 46 41 32 50Z"/><g clip-path="url(#tl-heart-f)" stroke-width="1.5"><path d="M6 27c12-9 30-14 52-12"/><path d="M8 35c14-11 32-17 50-15"/><path d="M14 44c12-12 28-18 44-18"/><path d="M14 6c4 14 14 28 30 40"/><path d="M24 5c3 13 12 26 28 36"/></g><path d="M46.5 4.5 25.5 50.5"/><path d="M46.5 4.5c1.6-1.4 4-.4 3.6 1.8-.2 1-1.1 1.6-2 1.5"/><path d="M3 55c6-3 11 1 17-1 4-1.3 7-3.4 9.5-5"/><path d="M36 51.5c3.5 2.3 8 2.6 10.5.4 1.6-1.4 1-3.6-.9-3.6-2 0-2.6 2.6-.6 4 2.4 1.7 6.4 1.2 9-.8"/></svg>
+    <div class="brand">twisted <em>loops</em></div>
+    <div class="heart-rule"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
+    <div class="est">est. mmxxiv</div>
+    <div class="footer-links">
+      <a href="index.html">home</a>
+      <a href="shop.html">shop</a>
+      <a href="studio.html">studio</a>
+      <a href="yarn.html">yarn</a>
+      <a href="learn.html">learn</a>
+      <a href="about.html">about</a>
+    </div>
+    <div class="footer-links footer-social">
+      <a href="https://www.instagram.com/twisted_l00ps/" target="_blank" rel="noopener">instagram</a>
+      <a href="https://wa.me/918078043005" target="_blank" rel="noopener">whatsapp</a>
+    </div>
+    <div class="footer-fine">© <span class="js-year"></span> Twisted Loops · twistedloops.co.in</div>
+  </footer>
+
+  <div class="cart-backdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" aria-label="shopping bag">
+    <div class="cart-head"><h3>your bag</h3><button class="cart-close" aria-label="close">×</button></div>
+    <div class="cart-body"></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span>total</span><span class="amount">₹0</span></div>
+      <button class="btn btn-solid cart-checkout">order on whatsapp</button>
+      <p class="note">made to order · shipping across india</p>
+    </div>
+  </aside>
+
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/studio.js"></script>
+</body>
+</html>

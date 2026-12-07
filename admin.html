@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Admin — Twisted Loops</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#f5ede0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="admin-body">
+
+  <header class="site-header">
+    <nav class="nav" aria-label="primary">
+      <div class="nav-left">
+        <a href="index.html">home</a>
+        <a href="shop.html">shop</a>
+        <a href="studio.html">studio</a>
+        <a href="yarn.html">yarn</a>
+        <a href="learn.html">learn</a>
+        <a href="about.html">about</a>
+      </div>
+      <a href="index.html" class="brand">
+        <span>twisted <em>loops</em></span>
+      </a>
+      <div class="nav-right">
+        <span class="admin-who" data-role="who"></span>
+        <button class="admin-signout" data-role="signout" hidden>sign out</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="admin">
+
+    <!-- Shown when Firebase config is missing -->
+    <section class="admin-card admin-setup" data-role="setup" hidden>
+      <div class="eyebrow">one-time setup</div>
+      <h2>Finish connecting Firebase</h2>
+      <p>Before you can log in, fill in your Firebase project keys in
+        <code>js/firebase-config.js</code>. Open <a href="FIREBASE_SETUP.md" target="_blank">FIREBASE_SETUP.md</a>
+        for the 5-minute walkthrough.</p>
+    </section>
+
+    <!-- Login screen -->
+    <section class="admin-card admin-login" data-role="login" hidden>
+      <div class="eyebrow">admin</div>
+      <h2>Sign in</h2>
+      <p class="admin-muted">Only authorised admins can add or edit products.</p>
+      <form class="admin-form" data-role="login-form" novalidate>
+        <label>
+          <span>email</span>
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <label>
+          <span>password</span>
+          <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit" class="btn btn-solid">sign in</button>
+        <button type="button" class="admin-link" data-role="reset">forgot password?</button>
+      </form>
+      <div class="admin-error" data-role="login-error" hidden></div>
+    </section>
+
+    <!-- Manager (shown when logged in) -->
+    <section class="admin-manager" data-role="manager" hidden>
+      <div class="admin-head">
+        <div>
+          <div class="eyebrow">product manager</div>
+          <h1>Your shop</h1>
+          <p class="admin-muted" data-role="count">0 products</p>
+        </div>
+        <button class="btn btn-solid" data-role="new">+ add new product</button>
+      </div>
+
+      <!-- Add / edit form (hidden until "add new" or "edit" is clicked) -->
+      <div class="admin-card admin-editor" data-role="editor" hidden>
+        <h3 data-role="editor-title">Add new product</h3>
+        <form class="admin-form admin-form-grid" data-role="product-form" novalidate>
+          <input type="hidden" name="id">
+
+          <label class="col-6">
+            <span>name</span>
+            <input type="text" name="name" required placeholder="e.g. Sage Everyday Tote">
+          </label>
+
+          <label class="col-3">
+            <span>price (₹)</span>
+            <input type="number" name="price" min="0" step="1" required placeholder="1899">
+          </label>
+
+          <label class="col-3">
+            <span>category</span>
+            <select name="category" required data-role="category-select"></select>
+          </label>
+
+          <label class="col-6">
+            <span>badge <small>(optional)</small></span>
+            <input type="text" name="badge" placeholder="e.g. new, bestseller">
+          </label>
+
+          <label class="col-6">
+            <span>sort order <small>(lower = earlier)</small></span>
+            <input type="number" name="sortKey" step="1" placeholder="e.g. 10">
+          </label>
+
+          <label class="col-12">
+            <span>description</span>
+            <textarea name="description" rows="3" placeholder="A roomy hand-crocheted tote in sage cotton yarn..."></textarea>
+          </label>
+
+          <!-- "Decoded" — the maker's log that appears on each product card -->
+          <div class="col-12 admin-decoded">
+            <div class="admin-decoded-head">
+              <span class="eyebrow">decoded <small>(optional — leave blank to hide)</small></span>
+              <small class="admin-hint">These numbers appear on the product card. They build real trust in your pricing.</small>
+            </div>
+            <div class="admin-decoded-grid">
+              <label>
+                <span>stitches</span>
+                <input type="number" name="stitches" min="0" step="1" placeholder="14382">
+              </label>
+              <label>
+                <span>yarn used (metres)</span>
+                <input type="number" name="yarnMeters" min="0" step="1" placeholder="420">
+              </label>
+              <label>
+                <span>hours by hand</span>
+                <input type="number" name="hours" min="0" step="0.5" placeholder="18">
+              </label>
+            </div>
+          </div>
+
+          <label class="col-12 admin-image-url">
+            <span>product image URL <small>(optional)</small></span>
+            <input type="url" name="image" placeholder="https://..." autocomplete="off">
+            <small class="admin-hint">
+              Paste a public link to your product photo. Easy sources:
+              upload to <a href="https://imgbb.com/" target="_blank" rel="noopener">imgbb.com</a>,
+              your Instagram post (right-click image → Copy image address),
+              or <a href="https://unsplash.com/" target="_blank" rel="noopener">unsplash.com</a> for stock.
+              <br>Want real file uploads? Ask me to set up Cloudinary or Firebase Blaze later.
+            </small>
+            <div class="admin-image-preview" data-role="preview-wrap" hidden>
+              <img data-role="preview" alt="preview">
+            </div>
+          </label>
+
+          <div class="col-12 admin-actions">
+            <button type="submit" class="btn btn-solid" data-role="save">save product</button>
+            <button type="button" class="btn btn-ghost" data-role="cancel">cancel</button>
+            <span class="admin-status" data-role="status"></span>
+          </div>
+        </form>
+      </div>
+
+      <!-- Product list -->
+      <div class="admin-list" data-role="list"></div>
+      <div class="admin-empty" data-role="empty" hidden>
+        <p>No products yet. Click <strong>+ add new product</strong> to create your first one.</p>
+      </div>
+    </section>
+
+    <!-- Global toast (loading / success / error) -->
+    <div class="toast" data-role="toast"></div>
+  </main>
+
+  <footer class="site-footer admin-footer">
+    <div class="footer-fine">Admin area · © <span class="js-year"></span> Twisted Loops</div>
+  </footer>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
